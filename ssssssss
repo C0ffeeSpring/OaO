@@ -1,0 +1,48 @@
+<?php
+
+class pokemon
+{
+    public $nome;
+    public $tipo;
+    public $experiencia;
+    public $pontoDeVida;
+    public $ataque;
+    public $defesa;
+    public $velocidade;
+
+
+    function forca() {}
+
+
+}
+$pokemon = new pokemon();
+
+$pokemon->nome = readline("Fala o nome do seu pokemon: ");
+$pokemon->tipo = readline("\n Qual o tipo do seu Pokemon?: ");
+$pokemon->experiencia = readline("\n Qual Experiencia do seu Pokemon?: ");
+$pokemon->pontoDeVida = readline("\n Quantos PontosDeVida tem seu Pokemon?: ");
+$pokemon->ataque = readline("\n Qual o nivel de ataque do seu Pokemon?: ");
+$pokemon->defesa = readline("\n Quanto de defesa tem seu Pokemon?:  ");
+$pokemon->velocidade = readline("\n Quanto de velocidade tem seu Pokemon?: ");
+$sorteio = rand(1,2);
+$luta = $this->experiencia;
+
+$rodadas = readline(" Quantas lutas queres jogar?");
+  for ($i=0; $i < $rodadas; $i++) { 
+  $sorteio = rand(1,2);
+if ($sorteio = 1) {
+    echo " Você Ganhou, ganhou mais 10 de experiencia";
+    $pokemon->experiencia = $pokemon->experiencia + 10;
+}
+else{
+    echo " Você perdeu, perdeu 10 de experiencias";
+    $pokemon->experiencia = $pokemon->experiencia - 10;
+}
+  }
+
+  if ($pokemon->experiencia > 20){
+    $x=$pokemon->experiencia % 20;
+    $pokemon->nivel = $pokemon->experiencia + $x;
+    echo "\n o nivel do deu Pokemon é ". $pokemon->nivel . " .";
+
+  }
